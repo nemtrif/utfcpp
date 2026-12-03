@@ -93,6 +93,16 @@ TEST(UnCheckedAPITests, test_next16)
     EXPECT_EQ (w, u + 3);
 }
 
+TEST(UnCheckedAPITests, test_next16_signed_words)
+{
+    // Words of a signed 16-bit type must not be sign-extended when decoding a surrogate pair
+    const short u[2] = {static_cast<short>(0xd800), static_cast<short>(0xdf46)};
+    const short* w = u;
+    utf8::utfchar32_t cp = utf8::unchecked::next16(w);
+    EXPECT_EQ (cp, 0x10346);
+    EXPECT_EQ (w, u + 2);
+}
+
 TEST(UnCheckedAPITests, test_peek_next)
 {
     const char* const cw = "\xe6\x97\xa5\xd1\x88";
