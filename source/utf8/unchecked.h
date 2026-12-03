@@ -179,7 +179,7 @@ namespace utf8
         {
             utfchar32_t cp = static_cast<utfchar32_t>(utf8::internal::mask16(*it++));
             if (utf8::internal::is_lead_surrogate(cp))
-                return (cp << 10) + *it++ + utf8::internal::SURROGATE_OFFSET;
+                return (cp << 10) + static_cast<utfchar32_t>(utf8::internal::mask16(*it++)) + utf8::internal::SURROGATE_OFFSET;
             return cp;
         }
 
