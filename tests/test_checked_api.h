@@ -207,6 +207,17 @@ TEST(CheckedAPITests, test_prior16)
     w = unpaired_trail + 1;
     EXPECT_THROW(prior16(w, unpaired_trail), invalid_utf16);
     EXPECT_EQ (w, unpaired_trail);
+
+    // A lone trail surrogate after another code point must not be skipped
+    const utfchar16_t trail_after_bmp[] = {0x0041, 0xdc00};
+    w = trail_after_bmp + 2;
+    EXPECT_THROW(prior16(w, trail_after_bmp), invalid_utf16);
+    EXPECT_EQ (w, trail_after_bmp + 1);
+
+    const utfchar16_t trail_after_pair[] = {0xd800, 0xdf46, 0xdc00};
+    w = trail_after_pair + 3;
+    EXPECT_THROW(prior16(w, trail_after_pair), invalid_utf16);
+    EXPECT_EQ (w, trail_after_pair + 2);
 }
 
 TEST(CheckedAPITests, test_advance)

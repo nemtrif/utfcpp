@@ -252,9 +252,15 @@ namespace utf8
             throw not_enough_room();
 
         word_iterator end = it;
-        while (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(*(--it))))
+        if (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(*(--it)))) {
+            // A trail surrogate must directly follow a lead surrogate
             if (it == start)
                 throw invalid_utf16(*it);
+            word_iterator lead = it;
+            if (!utf8::internal::is_lead_surrogate(static_cast<utfchar32_t>(*(--lead))))
+                throw invalid_utf16(*it);
+            it = lead;
+        }
         return utf8::peek_next16(it, end);
     }
 
