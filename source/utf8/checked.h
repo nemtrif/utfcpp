@@ -252,12 +252,12 @@ namespace utf8
             throw not_enough_room();
 
         word_iterator end = it;
-        if (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(*(--it)))) {
+        if (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(utf8::internal::mask16(*(--it))))) {
             if (it == start)
                 throw invalid_utf16(*it);
             word_iterator lead = it;
             --lead;
-            if (!utf8::internal::is_lead_surrogate(static_cast<utfchar32_t>(*lead)))
+            if (!utf8::internal::is_lead_surrogate(static_cast<utfchar32_t>(utf8::internal::mask16(*lead))))
                 throw invalid_utf16(*it);
             it = lead;
         }
