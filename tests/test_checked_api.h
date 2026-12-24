@@ -219,6 +219,17 @@ TEST(CheckedAPITests, test_prior16)
     EXPECT_EQ (w, trail_after_pair + 2);
 }
 
+TEST(CheckedAPITests, test_prior16_signed_words)
+{
+    // Words of a signed 16-bit type must not be sign-extended when walking back
+    const short u[3] = {0x65e5, static_cast<short>(0xd800), static_cast<short>(0xdf46)};
+    const short* w = u + 3;
+    EXPECT_EQ (prior16(w, u), 0x10346);
+    EXPECT_EQ (w, u + 1);
+    EXPECT_EQ (prior16(w, u), 0x65e5);
+    EXPECT_EQ (w, u);
+}
+
 TEST(CheckedAPITests, test_advance)
 {
     const char* threechars = "\xf0\x90\x8d\x86\xe6\x97\xa5\xd1\x88";

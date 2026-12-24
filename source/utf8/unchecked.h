@@ -199,7 +199,7 @@ namespace utf8
         template <typename word_iterator>
         utfchar32_t prior16(word_iterator& it)
         {
-            while (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(*(--it)))) ;
+            while (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(utf8::internal::mask16(*(--it))))) ;
             return utf8::unchecked::peek_next16(it);
         }
 
