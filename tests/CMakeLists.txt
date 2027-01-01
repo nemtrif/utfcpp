@@ -8,10 +8,10 @@ include_directories("${PROJECT_SOURCE_DIR}/../source")
 
 if (MSVC)
     # warning level 4
-    add_compile_options(/W4)
+    add_compile_options(/W4 /WX)
 else()
     # additional warnings
-    add_compile_options(-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion)
+    add_compile_options(-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror)
 endif()
 
 add_executable(negative negative.cpp)
