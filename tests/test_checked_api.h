@@ -3,6 +3,8 @@
 
 #include "utf8.h"
 
+#include <iterator>
+#include <sstream>
 #include <string>
 #include <vector>
 using namespace utf8;
@@ -282,6 +284,22 @@ TEST(CheckedAPITests, test_utf32to8)
     string utf8result;
     utf32to8(utf32string, utf32string + 3, back_inserter(utf8result));
     EXPECT_EQ (utf8result.size(), 9);
+}
+
+TEST(CheckedAPITests, test_stream_input)
+{
+    typedef istreambuf_iterator<char> input;
+    const char* text = "A\xf0\x9d\x84\x9e";
+    istringstream count(text), in16(text), in32(text);
+    EXPECT_EQ(utf8::distance(input(count), input()), 2);
+
+    u16string result16;
+    utf8to16(input(in16), input(), back_inserter(result16));
+    EXPECT_EQ(result16, u"A\U0001d11e");
+
+    u32string result32;
+    utf8to32(input(in32), input(), back_inserter(result32));
+    EXPECT_EQ(result32, U"A\U0001d11e");
 }
 
 TEST(CheckedAPITests, test_utf8to32)
