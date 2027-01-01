@@ -213,7 +213,7 @@ namespace utf8
         if (err_code == internal::NOT_ENOUGH_ROOM)
             throw not_enough_room();
         else if (err_code != internal::UTF8_OK)
-            throw invalid_utf16(static_cast<utfchar16_t>(*it));
+            throw invalid_utf16(utf8::internal::mask16(*it));
         return cp;
     }
 
@@ -254,11 +254,11 @@ namespace utf8
         word_iterator end = it;
         if (utf8::internal::is_trail_surrogate(static_cast<utfchar32_t>(utf8::internal::mask16(*(--it))))) {
             if (it == start)
-                throw invalid_utf16(*it);
+                throw invalid_utf16(utf8::internal::mask16(*it));
             word_iterator lead = it;
             --lead;
             if (!utf8::internal::is_lead_surrogate(static_cast<utfchar32_t>(utf8::internal::mask16(*lead))))
-                throw invalid_utf16(*it);
+                throw invalid_utf16(utf8::internal::mask16(*it));
             it = lead;
         }
 

@@ -428,7 +428,7 @@ namespace internal
 
         utf_error err = UTF8_OK;
 
-        const utfchar16_t first_word = *it++;
+        const utfchar16_t first_word = utf8::internal::mask16(*it++);
         if (!is_surrogate(first_word)) {
             code_point = first_word;
             return UTF8_OK;
@@ -441,7 +441,7 @@ namespace internal
             if (it == end)
                 err = NOT_ENOUGH_ROOM;
             else {
-                const utfchar16_t second_word = *it++;
+                const utfchar16_t second_word = utf8::internal::mask16(*it++);
                 if (is_trail_surrogate(static_cast<utfchar32_t>(second_word))) {
                     code_point = static_cast<utfchar32_t>(first_word << 10) +  static_cast<utfchar32_t>(second_word) + SURROGATE_OFFSET;
                     return UTF8_OK;
